@@ -1,14 +1,18 @@
-# Reduce syntax-highlighting overhead
-bleopt highlight_timeout_sync=50
-bleopt highlight_timeout_async=5000
+# Syntax highlighting
 bleopt highlight_eval_word_limit=200
+bleopt highlight_filename=
+bleopt highlight_timeout_async=1000
+bleopt highlight_timeout_sync=50
+bleopt highlight_variable=
 
-# Reduce completion workload
-bleopt complete_limit_auto=2000
-bleopt complete_limit_auto_menu=100
-bleopt complete_timeout_auto=5000
-bleopt complete_timeout_compvar=200
+# Completion limits
+bleopt complete_limit_auto_menu=50
+bleopt complete_limit_auto=1000
 bleopt complete_polling_cycle=50
+bleopt complete_timeout_auto=1000
+bleopt complete_timeout_compvar=100
 
-# Limit completion menu height
+# Completion menu
+bleopt complete_menu_color_match=on
+bleopt complete_menu_color=off
 bleopt complete_menu_maxlines=10
