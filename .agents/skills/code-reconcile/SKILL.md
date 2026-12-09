@@ -1,26 +1,40 @@
 ---
 name: code-reconcile
-description: Use strictly when explicitly requested to strip dead code, slop, and defensive bloat, keep requirements.md and linked requirement documents completely aligned with codebase behavior, and synchronize construct identifiers (files, classes, functions) with their underlying data and functionality.
+description: Explicit /code-reconcile only. Purge dead code and slop; align construct names, requirements.md (+ linked requirements/), and code; resolve spec/code drift per authority and user policy.
 ---
 
 # Code Reconcile
 
-Purge bloat while keeping `requirements.md`, linked requirement docs, construct names, and code behavior in sync.
+Sync `requirements.md`, linked `requirements/`, identifiers, and behavior. **Delete, don't abstract.** No drive-by refactors.
 
 ## Rules
-- **Zero behavior changes:** Keep public runtime behavior, outputs, and feature logic intact.
-- **Delete, don't abstract:** No new patterns, wrappers, or unnecessary abstractions.
-- **Semantic alignment:** Rename files, classes, functions, variables, and data structures to accurately reflect their true data and runtime responsibilities across the entire codebase.
-- **Sync requirements:** Add behavior implemented in code but missing from specs; drop references to purged features; update any renamed interfaces or references in requirement docs.
-- **Verify:** Run tests and build checks; revert immediately on failure.
+- **Bloat/rename/dedupe:** No intended behavior change.
+- **Drift:** May change behavior only if user picks **fix code** (below).
+- **Semantic alignment:** Names match real data/responsibilities (files, types, functions, fields).
+- **Specs:** Document real behavior; drop purged features; update renamed APIs in docs.
+- **Verify:** `./gradlew test` (+ project build if required). Revert on failure unless failure is old behavior vs master spec — then fix tests/fixtures.
+
+## Authority
+- **`requirements.md`:** Master for product behavior, config, functional steps.
+- **`requirements/*`:** Subsidiary. On conflict, master wins — update subsidiary or code to match master.
+- **`README`, `.env.example`:** Sync when auth, env, or user-visible behavior changes.
+
+## Drift (before editing mismatches)
+Compare master + links to `src/main/java` and cited `sources/`, `prompts/` data.
+- Slop / dead code / misnomers → code only.
+- Undocumented valuable behavior → add to appropriate requirement doc.
+- Spec vs code → user policy.
+- Subsidiary vs master → align subsidiary to master.
+
+**Ask once** if preference not stated:
+1. **Docs only** — Specs describe current code; no spec-driven runtime changes (still purge slop/misnomers).
+2. **Fix code (master spec clear)** — Implement unambiguous `requirements.md`; minimal diff; fix tests/fixtures; sync subsidiary docs; note `.docx`/cache/CLI/YAML impacts (`FORCE_CURSOR_REFRESH` if plan text fields changed).
 
 ## Targets
-- **Slop:** Self-explanatory comments, defensive guards/exception handling on internal paths, type-checker overrides.
-- **Dead code:** Unreferenced variables, imports, internal functions, exports, unreachable branches.
-- **Duplication:** Merge identical helpers or loops into one canonical version.
-- **Doc drift:** Code/spec discrepancies.
-- **Construct misnomers & drift:**
-  - **Files & modules:** File names that contradict or obscure the primary service, data entity, or logic they host.
-  - **Classes & types:** Class, interface, or struct names that no longer map to the underlying data shape or role.
-  - **Functions & methods:** Verb-noun pairs that misstate what the function returns, modifies, or coordinates.
-  - **Data constructs:** Misleading variable, parameter, table, schema, and field names whose names have diverged from the actual values or states they represent.
+Slop (noise comments, internal defensive bloat, checker overrides). Dead code (unused imports/members/branches). Duplicate helpers → one canonical copy. Doc drift (per authority + policy). Misnamed files/modules, types, methods, and fields.
+
+## Workflow
+1. Read `requirements.md` + links; scan code for bloat/drift.
+2. Confirm drift policy if needed.
+3. Purge/rename/dedupe, then drift per policy.
+4. Test (and build).
