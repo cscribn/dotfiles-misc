@@ -7,7 +7,7 @@ bleopt highlight_variable=
 
 # Completion limits
 bleopt complete_limit_auto_menu=50
-bleopt complete_limit_auto=1000
+bleopt complete_limit_auto=200
 bleopt complete_polling_cycle=50
 bleopt complete_timeout_auto=1000
 bleopt complete_timeout_compvar=100
