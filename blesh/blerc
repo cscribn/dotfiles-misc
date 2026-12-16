@@ -1,20 +1,3 @@
-# Syntax highlighting
-bleopt highlight_eval_word_limit=200
-bleopt highlight_filename=
-bleopt highlight_timeout_async=1000
-bleopt highlight_timeout_sync=50
-bleopt highlight_variable=
-
-# Completion limits
-bleopt complete_auto_delay=500
-bleopt complete_limit_auto_menu=100
-bleopt complete_limit_auto=200
-bleopt complete_polling_cycle=50
-bleopt complete_timeout_auto=1000
-bleopt complete_timeout_compvar=100
-
-# Completion menu
-bleopt complete_menu_color_match=on
-bleopt complete_menu_color=off
-bleopt complete_menu_maxlines=10
-bleopt complete_menu_style=dense
+bleopt complete_auto_delay=300     # default 100 ms
+bleopt complete_timeout_auto=500   # default 5000 ms
+bleopt complete_limit_auto=100     # default 200
