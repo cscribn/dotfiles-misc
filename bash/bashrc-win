@@ -1,10 +1,19 @@
+[[ $- != *i* ]] && return
+
 export USER=$(id -un)
 export LEADING_SYMBOL="{"
 export TRAILING_SYMBOL="}"
 export LANG=en_US.UTF-8
 
-alias ls='lsd --group-directories-first --permission rwx'
+command -v lsd >/dev/null 2>&1 &&
+    alias ls='lsd --group-directories-first --permission rwx'
 
-source ~/.local/share/blesh/ble.sh
+if command -v dircolors >/dev/null 2>&1; then
+    eval "$(dircolors -b)"
+else
+    export CLICOLOR=1
+fi
 
-eval "$(oh-my-posh init bash --config ~/.config/oh-my-posh/themes/powerlevel10k_amped_rainbow.omp.json)" >/dev/null 2>&1
+command -v oh-my-posh >/dev/null 2>&1 &&
+    [[ -r ~/.config/oh-my-posh/themes/powerlevel10k_amped_rainbow.omp.json ]] &&
+    eval "$(oh-my-posh init bash --config ~/.config/oh-my-posh/themes/powerlevel10k_amped_rainbow.omp.json)"
