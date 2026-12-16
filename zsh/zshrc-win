@@ -1,5 +1,5 @@
 export LANG=en_US.UTF-8
-alias ls='lsd --group-directories-first --permission rwx'
+(( $+commands[lsd] )) && alias ls='lsd --group-directories-first --permission rwx'
 
 # Use modern completion system
 
@@ -45,15 +45,19 @@ zle -N down-line-or-beginning-search
 bindkey '^[[A' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 
-[[ -d ~/.zsh/zsh-syntax-highlighting ]] || \
+[[ -d ~/.zsh/zsh-syntax-highlighting ]] ||
     git clone https://github.com/zsh-users/zsh-syntax-highlighting.git  ~/.zsh/zsh-syntax-highlighting
 
-source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
+[[ -r ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh ]] &&
+	source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
 
-[[ -d ~/.zsh/zsh-autosuggestions ]] || \
-	git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions && \
+[[ -d ~/.zsh/zsh-autosuggestions ]] ||
+	git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions &&
 	rm -f ~/.zsh/zsh-autosuggestions/.ruby-version
 
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+[[ -r ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]] &&
+	source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/themes/powerlevel10k_amped_rainbow.omp.json)"
+(( $+commands[oh-my-posh] )) &&
+	[[ -r ~/.config/oh-my-posh/themes/powerlevel10k_amped_rainbow.omp.json ]] &&
+	eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/themes/powerlevel10k_amped_rainbow.omp.json)"
