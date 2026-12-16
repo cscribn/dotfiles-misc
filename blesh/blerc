@@ -1,3 +1,0 @@
-bleopt complete_auto_delay=300     # default 100 ms
-bleopt complete_timeout_auto=500   # default 5000 ms
-bleopt complete_limit_auto=100     # default 200
